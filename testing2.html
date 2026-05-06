@@ -10,8 +10,8 @@
             --surface-color: #1e2329;
             --text-main: #eaecef;
             --text-sub: #848e9c;
-            --up-color: #00b07b;
-            --down-color: #f6465d;
+            --up-color: #f6465d;
+            --down-color: #00b07b;
             --accent-color: #f0b90b;
             --border-color: #2b3139;
         }
@@ -48,7 +48,7 @@
         #modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
         .modal { background: var(--surface-color); border-radius: 12px; padding: 40px 30px; width: 100%; max-width: 300px; text-align: center; }
         .modal .confirm-btn { margin-top: 20px; background: var(--accent-color); color: black; padding: 14px; border-radius: 6px; font-weight: bold; font-size: 18px; }
-        .system-msg { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); background: rgba(246, 70, 93, 0.15); border: 1px solid var(--down-color); padding: 4px 10px; border-radius: 4px; font-size: 10px; color: var(--down-color); z-index: 10; }
+        .system-msg { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); background: rgba(0, 176, 123, 0.15); border: 1px solid var(--down-color); padding: 4px 10px; border-radius: 4px; font-size: 10px; color: var(--down-color); z-index: 10; }
     </style>
 </head>
 <body>
@@ -240,7 +240,7 @@ const VISUAL_REFRESH_RATE = 9;
             visibleCandles.forEach((c, i) => {
                 const x = (width - 65) - (visibleCandles.length - i) * totalW;
                 const isUp = c.close >= c.open;
-                const color = isUp ? '#00b07b' : '#f6465d';
+                const color = isUp ? '#f6465d' : '#00b07b';
                 ctx.strokeStyle = color;
                 ctx.fillStyle = color;
                 ctx.lineWidth = 1.5;
@@ -256,7 +256,7 @@ const VISUAL_REFRESH_RATE = 9;
             });
 
             const lastY = getY(visualPrice);
-            ctx.fillStyle = visualPrice >= (candles[candles.length-2]?.close || 0) ? '#00b07b' : '#f6465d';
+            ctx.fillStyle = visualPrice >= (candles[candles.length-2]?.close || 0) ? '#f6465d' : '#00b07b';
             ctx.fillRect(width-65, lastY - 10, 65, 20);
             ctx.fillStyle = 'white';
             ctx.font = 'bold 11px Arial';

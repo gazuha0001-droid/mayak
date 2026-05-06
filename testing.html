@@ -10,8 +10,8 @@
             --surface-color: #1e2329;
             --text-main: #eaecef;
             --text-sub: #848e9c;
-            --up-color: #00b07b;
-            --down-color: #f6465d;
+            --up-color: #f6465d;
+            --down-color: #00b07b;
             --accent-color: #f0b90b;
             --border-color: #2b3139;
         }
@@ -269,7 +269,7 @@
             top: 90px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(246, 70, 93, 0.15);
+            background: rgba(0, 176, 123, 0.15);
             border: 1px solid var(--down-color);
             padding: 4px 8px;
             border-radius: 4px;
@@ -490,7 +490,7 @@
             visibleCandles.forEach((c, i) => {
                 const x = (width - 65) - (visibleCandles.length - i) * totalW;
                 const isUp = c.close >= c.open;
-                const color = isUp ? '#00b07b' : '#f6465d';
+                const color = isUp ? '#f6465d' : '#00b07b';
                 ctx.strokeStyle = color;
                 ctx.fillStyle = color;
                 ctx.lineWidth = 1.5;
@@ -507,7 +507,7 @@
 
             // Live Price Tag (visualPrice 사용으로 0.3초마다 툭툭 이동)
             const lastY = getY(visualPrice);
-            ctx.fillStyle = visualPrice >= (candles[candles.length-2]?.close || 0) ? '#00b07b' : '#f6465d';
+            ctx.fillStyle = visualPrice >= (candles[candles.length-2]?.close || 0) ? '#f6465d' : '#00b07b';
             ctx.fillRect(width-65, lastY - 10, 65, 20);
             ctx.fillStyle = 'white';
             ctx.font = 'bold 11px Arial';
@@ -562,7 +562,7 @@
                         phaseTimer = 0; // 서지 단계 전체 시간 추적용으로 리셋
                         const msg = document.getElementById('warning-msg');
                         msg.innerText = "대규모 매수세 유입 포착";
-                        msg.style.background = 'rgba(0, 176, 123, 0.15)';
+                        msg.style.background = 'rgba(246, 70, 93, 0.15)';
                         msg.style.color = 'var(--up-color)';
                         msg.style.borderColor = 'var(--up-color)';
 
